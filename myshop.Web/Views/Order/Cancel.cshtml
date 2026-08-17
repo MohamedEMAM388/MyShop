@@ -1,0 +1,35 @@
+﻿@{
+    Layout = "~/Views/Shared/_Customer.cshtml";
+    ViewData["Title"] = "Payment Cancelled";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/MyOrders.css"
+          asp-append-version="true" />
+}
+
+<div class="orders-page">
+    <div class="details-card text-center" style="max-width: 560px; margin: 60px auto;">
+
+        <div class="orders-header-icon" style="margin: 0 auto 20px; background: linear-gradient(135deg, #f16565, #e14343);">
+            <i class="bi bi-x-lg"></i>
+        </div>
+
+        <h1 style="font-size: 26px; color: #17233f; font-weight: 700;">
+            Payment Cancelled
+        </h1>
+
+        <p style="color: #7a8297; margin: 10px 0 26px;">
+            Your payment was cancelled.
+        </p>
+
+        <a asp-controller="Order"
+           asp-action="Index"
+           class="order-btn order-btn-details"
+           style="padding: 12px 24px; font-size: 15px;">
+            Back to Checkout
+        </a>
+
+    </div>
+</div>

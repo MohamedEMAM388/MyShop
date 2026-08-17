@@ -1,0 +1,122 @@
+﻿@model myshop.Entities.Models.Order
+
+@{
+    Layout = "~/Views/Shared/_Customer.cshtml";
+    ViewData["Title"] = "Order Details";
+
+    var statusClass = Model.Status switch
+    {
+        myShop.DAL.Models.OrderStatus.Paid => "status-paid",
+        myShop.DAL.Models.OrderStatus.Pending => "status-pending",
+        myShop.DAL.Models.OrderStatus.Cancelled => "status-cancelled",
+        myShop.DAL.Models.OrderStatus.Failed => "status-failed",
+        _ => ""
+    };
+
+    var statusIcon = Model.Status switch
+    {
+        myShop.DAL.Models.OrderStatus.Paid => "bi-check-circle-fill",
+        myShop.DAL.Models.OrderStatus.Pending => "bi-hourglass-split",
+        myShop.DAL.Models.OrderStatus.Cancelled => "bi-x-circle-fill",
+        myShop.DAL.Models.OrderStatus.Failed => "bi-exclamation-circle-fill",
+        _ => "bi-question-circle"
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/MyOrders.css"
+          asp-append-version="true" />
+}
+
+<div class="details-page">
+
+    <div class="details-topbar">
+        <h1>Order #@Model.Id.ToString().Substring(0, 8)</h1>
+
+        <span class="order-status-badge @statusClass">
+            <i class="bi @statusIcon"></i>
+            @Model.Status
+        </span>
+    </div>
+
+    <div class="details-card">
+        <div class="details-section-title">Delivery Information</div>
+
+        <div class="details-info-grid">
+            <div class="details-info-item">
+                <span class="order-field-label">Name</span>
+                <span class="order-field-value">@Model.Name</span>
+            </div>
+
+            <div class="details-info-item">
+                <span class="order-field-label">Phone</span>
+                <span class="order-field-value">@Model.PhoneNumber</span>
+            </div>
+
+            <div class="details-info-item">
+                <span class="order-field-label">Address</span>
+                <span class="order-field-value">@Model.Address</span>
+            </div>
+
+            <div class="details-info-item">
+                <span class="order-field-label">Order Date</span>
+                <span class="order-field-value">@Model.OrderDate.ToString("dd/MM/yyyy")</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-card">
+        <div class="details-section-title">Items</div>
+
+        <table class="details-items-table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th class="text-end">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td>@(item.Product?.Name ?? $"Product #{item.ProductId}")</td>
+                        <td>$@item.Price.ToString("0.00")</td>
+                        <td>@item.Quantity</td>
+                        <td class="text-end">$@((item.Price * item.Quantity).ToString("0.00"))</td>
+                    </tr>
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="3" class="text-end">Total</td>
+                    <td class="text-end details-total-value">$@Model.TotalPrice.ToString("0.00")</td>
+                </tr>
+            </tfoot>
+        </table>
+
+        @if (Model.Status == myShop.DAL.Models.OrderStatus.Pending)
+        {
+            <form asp-action="CancelOrder"
+                  asp-route-id="@Model.Id"
+                  method="post"
+                  class="mt-4"
+                  data-confirm="This order will be cancelled and this action cannot be undone."
+                  data-confirm-title="Cancel this order?"
+                  data-confirm-icon="warning"
+                  data-confirm-button="Yes, cancel it">
+                <button type="submit" class="order-btn order-btn-cancel">
+                    Cancel Order
+                </button>
+            </form>
+        }
+    </div>
+
+    <a asp-action="MyOrders" class="details-back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to My Orders
+    </a>
+
+</div>

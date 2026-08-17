@@ -1,0 +1,116 @@
+﻿@model List<myshop.Entities.Models.Order>
+
+@{
+    Layout = "~/Views/Shared/_Customer.cshtml";
+    ViewData["Title"] = "My Orders";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/MyOrders.css"
+          asp-append-version="true" />
+}
+
+<div class="orders-page">
+
+    <!-- Page Header -->
+    <div class="orders-header">
+        <div class="orders-header-icon">
+            <i class="bi bi-bag-check-fill"></i>
+        </div>
+
+        <div>
+            <h1>My Orders</h1>
+            <p>Track and manage everything you've ordered.</p>
+        </div>
+    </div>
+
+    @if (TempData["Error"] is not null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="orders-empty">
+            <i class="bi bi-inbox"></i>
+            <p>You haven't placed any orders yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="order-list">
+            @foreach (var order in Model)
+            {
+                var statusClass = order.Status switch
+                {
+                    myShop.DAL.Models.OrderStatus.Paid => "status-paid",
+                    myShop.DAL.Models.OrderStatus.Pending => "status-pending",
+                    myShop.DAL.Models.OrderStatus.Cancelled => "status-cancelled",
+                    myShop.DAL.Models.OrderStatus.Failed => "status-failed",
+                    _ => ""
+                };
+
+                var statusIcon = order.Status switch
+                {
+                    myShop.DAL.Models.OrderStatus.Paid => "bi-check-circle-fill",
+                    myShop.DAL.Models.OrderStatus.Pending => "bi-hourglass-split",
+                    myShop.DAL.Models.OrderStatus.Cancelled => "bi-x-circle-fill",
+                    myShop.DAL.Models.OrderStatus.Failed => "bi-exclamation-circle-fill",
+                    _ => "bi-question-circle"
+                };
+
+                <div class="order-card @statusClass">
+
+                    <div>
+                        <span class="order-field-label">Order #</span>
+                        <span class="order-field-value">#@order.Id.ToString().Substring(0, 8)</span>
+                    </div>
+
+                    <div>
+                        <span class="order-field-label">Date</span>
+                        <span class="order-field-value">@order.OrderDate.ToString("dd/MM/yyyy")</span>
+                    </div>
+
+                    <div>
+                        <span class="order-field-label">Total</span>
+                        <span class="order-total">$@order.TotalPrice.ToString("0.00")</span>
+                    </div>
+
+                    <div>
+                        <span class="order-field-label">Status</span>
+                        <span class="order-status-badge @statusClass">
+                            <i class="bi @statusIcon"></i>
+                            @order.Status
+                        </span>
+                    </div>
+
+                    <div class="order-actions">
+                        <a asp-action="Details"
+                           asp-route-id="@order.Id"
+                           class="order-btn order-btn-details">
+                            Details
+                        </a>
+
+                        @if (order.Status == myShop.DAL.Models.OrderStatus.Pending)
+                        {
+                            <form asp-action="CancelOrder"
+                                  asp-route-id="@order.Id"
+                                  method="post"
+                                  data-confirm="This order will be cancelled and this action cannot be undone."
+                                  data-confirm-title="Cancel this order?"
+                                  data-confirm-icon="warning"
+                                  data-confirm-button="Yes, cancel it">
+                                <button type="submit" class="order-btn order-btn-cancel">
+                                    Cancel
+                                </button>
+                            </form>
+                        }
+                    </div>
+
+                </div>
+            }
+        </div>
+    }
+
+</div>

@@ -1,0 +1,194 @@
+﻿.archived-card {
+    border: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,.12);
+    background: #fff;
+}
+
+/* ================= Header ================= */
+
+.archived-header {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color: #fff;
+    padding: 22px 30px;
+}
+
+    .archived-header h2 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 700;
+    }
+
+    .archived-header small {
+        display: block;
+        margin-top: 5px;
+        color: rgba(255,255,255,.85);
+    }
+
+    .archived-header .badge {
+        background: rgba(255,255,255,.18);
+        color: #fff;
+        font-size: 15px;
+        padding: 8px 18px;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+/* ================= Alert ================= */
+
+.archived-alert {
+    background: #fff8e6;
+    border: 1px solid #ffd56a;
+    color: #8a6500;
+    border-radius: 12px;
+    padding: 15px 18px;
+}
+
+/* ================= Table ================= */
+
+.archived-table {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+    .archived-table thead {
+        background: #f8fafc;
+    }
+
+    .archived-table th {
+        border: none;
+        color: #374151;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 18px;
+    }
+
+    .archived-table td {
+        padding: 18px;
+        border-top: 1px solid #edf2f7;
+        vertical-align: middle;
+    }
+
+    .archived-table tbody tr {
+        transition: .25s ease;
+    }
+
+        .archived-table tbody tr:hover {
+            background: #f8fbff;
+        }
+
+/* ================= Image ================= */
+
+.product-image {
+    width: 75px;
+    height: 75px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid #e5e7eb;
+    transition: .3s;
+}
+
+    .product-image:hover {
+        transform: scale(1.08);
+    }
+
+/* ================= Product ================= */
+
+.product-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #222;
+}
+
+/* ================= Category ================= */
+
+.category-badge {
+    display: inline-block;
+    background: #eaf3ff;
+    color: #2563eb;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ================= Price ================= */
+
+.price {
+    color: #16a34a;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+/* ================= Deleted ================= */
+
+.deleted-date {
+    display: inline-block;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.deleted-time {
+    display: block;
+    margin-top: 5px;
+    color: #6b7280;
+    font-size: 13px;
+}
+
+/* ================= Button ================= */
+
+.restore-btn {
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#22c55e,#16a34a);
+    color: #fff;
+    padding: 10px 24px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+    .restore-btn:hover {
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(34,197,94,.35);
+    }
+
+/* ================= Empty ================= */
+
+.empty-state {
+    padding: 70px 20px;
+    text-align: center;
+}
+
+    .empty-state i {
+        color: #cbd5e1;
+        margin-bottom: 20px;
+    }
+
+    .empty-state h4 {
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: #6b7280;
+    }
+
+/* ================= Responsive ================= */
+
+@media (max-width:768px) {
+
+    .archived-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+
+    .archived-table {
+        min-width: 900px;
+    }
+}

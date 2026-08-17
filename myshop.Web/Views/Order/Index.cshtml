@@ -1,0 +1,283 @@
+﻿@model myShop.BLL.DTOS.ShoppingCart.CartDto
+
+@{
+    Layout = "~/Views/Shared/_Customer.cshtml";
+    ViewData["Title"] = "Checkout";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/CheckOut.css"
+          asp-append-version="true" />
+}
+
+<div class="checkout-page">
+
+    <!-- Page Header -->
+    <div class="checkout-header">
+        <div class="checkout-header-icon">
+            <i class="bi bi-credit-card"></i>
+        </div>
+
+        <div>
+            <h1>Checkout</h1>
+            <p>Complete your order by providing your delivery information.</p>
+        </div>
+    </div>
+
+
+    <div class="checkout-container">
+
+        <!-- ================= CUSTOMER INFORMATION ================= -->
+
+        <div class="checkout-card customer-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <h2>Customer Information</h2>
+                    <p>Please enter your delivery details</p>
+                </div>
+
+            </div>
+
+
+            <form asp-controller="Order"
+                  asp-action="Create"
+                  method="post"
+                  class="checkout-form">
+
+                <!-- Name + Phone -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="Name">
+                            <i class="bi bi-person"></i>
+                            Customer Name
+                        </label>
+
+                        <input type="text"
+                               id="Name"
+                               name="Name"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               autocomplete="name"
+                               required />
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="PhoneNumber">
+                            <i class="bi bi-telephone"></i>
+                            Phone Number
+                        </label>
+
+                        <input type="tel"
+                               id="PhoneNumber"
+                               name="PhoneNumber"
+                               class="form-control"
+                               placeholder="01xxxxxxxxx"
+                               autocomplete="tel"
+                               required />
+
+                    </div>
+
+                </div>
+
+
+                <!-- Address -->
+
+                <div class="form-group">
+
+                    <label for="Address">
+                        <i class="bi bi-geo-alt"></i>
+                        Delivery Address
+                    </label>
+
+                    <textarea id="Address"
+                              name="Address"
+                              class="form-control address-input"
+                              placeholder="Enter your complete delivery address"
+                              autocomplete="street-address"
+                              required></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button type="submit"
+                        class="place-order-btn">
+
+                    <span>
+                        <i class="bi bi-check-circle"></i>
+                        Create Order
+                    </span>
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- ================= ORDER SUMMARY ================= -->
+
+        <div class="checkout-card summary-card">
+
+            <div class="section-header">
+
+                <div class="section-icon">
+                    <i class="bi bi-receipt"></i>
+                </div>
+
+                <div>
+                    <h2>Order Summary</h2>
+                    <p>Review your order before placing it</p>
+                </div>
+
+            </div>
+
+
+            <!-- Cart Items -->
+
+            <div class="order-items">
+
+                @foreach (var item in Model.Items)
+                {
+                    <div class="order-item">
+
+                        <div class="product-image-wrapper">
+
+                            <img src="~/uploads/Products/@item.ImageUrl"
+                                 class="product-image"
+                                 alt="@item.ProductName" />
+
+                        </div>
+
+
+                        <div class="product-info">
+
+                            <h3>
+                                @item.ProductName
+                            </h3>
+
+                            <div class="product-meta">
+
+                                <span>
+                                    @item.Price.ToString("0.00") EGP
+                                </span>
+
+                                <span class="multiply">
+                                    ×
+                                </span>
+
+                                <span>
+                                    @item.Quantity
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="product-total">
+
+                            @item.GetTotal().ToString("0.00") EGP
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+
+            <!-- Summary -->
+
+            <div class="summary-details">
+
+                <div class="summary-row">
+
+                    <span>
+                        <i class="bi bi-box"></i>
+                        Items
+                    </span>
+
+                    <strong>
+                        @Model.Items.Sum(x => x.Quantity)
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Subtotal
+                    </span>
+
+                    <strong>
+                        @Model.OrderTotal.ToString("0.00") EGP
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>
+                        Shipping
+                    </span>
+
+                    <strong class="free-shipping">
+                        Free
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Total -->
+
+            <div class="total-row">
+
+                <span>
+                    Total
+                </span>
+
+                <strong>
+                    @Model.OrderTotal.ToString("0.00") EGP
+                </strong>
+
+            </div>
+
+
+            <!-- Back -->
+
+            <a asp-controller="Cart"
+               asp-action="Index"
+               class="back-cart">
+
+                <i class="bi bi-arrow-left"></i>
+
+                Back to Cart
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

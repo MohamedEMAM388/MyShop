@@ -1,0 +1,325 @@
+﻿
+
+.orders-page {
+    min-height: calc(100vh - 90px);
+    padding: 35px 4% 60px;
+    background: #f4f7ff;
+}
+
+
+
+.orders-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.orders-header-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #7b2ff7, #b620e0);
+    color: white;
+    border-radius: 16px;
+    font-size: 27px;
+    box-shadow: 0 8px 20px rgba(123, 47, 247, .20);
+}
+
+.orders-header h1 {
+    margin: 0;
+    color: #17233f;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.orders-header p {
+    margin: 5px 0 0;
+    color: #7a8297;
+    font-size: 15px;
+}
+
+
+
+.orders-empty {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 60px 30px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(25, 55, 100, .08);
+    border: 1px solid rgba(20, 80, 180, .05);
+}
+
+    .orders-empty i {
+        font-size: 46px;
+        color: #b9c2d6;
+        margin-bottom: 14px;
+        display: block;
+    }
+
+    .orders-empty p {
+        color: #7a8297;
+        font-size: 16px;
+        margin: 0;
+    }
+
+
+
+.order-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.order-card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 26px;
+    box-shadow: 0 8px 24px rgba(25, 55, 100, .07);
+    border: 1px solid rgba(20, 80, 180, .05);
+    border-left: 5px solid #b9c2d6;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 16px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+    .order-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(25, 55, 100, .12);
+    }
+
+    .order-card.status-paid {
+        border-left-color: #17a673;
+    }
+
+    .order-card.status-pending {
+        border-left-color: #f4b400;
+    }
+
+    .order-card.status-cancelled {
+        border-left-color: #8a93a6;
+    }
+
+    .order-card.status-failed {
+        border-left-color: #e14343;
+    }
+
+.order-field-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #9aa3b8;
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.order-field-value {
+    font-size: 15px;
+    color: #17233f;
+    font-weight: 600;
+}
+
+.order-total {
+    font-size: 17px;
+    color: #087cff;
+    font-weight: 700;
+}
+
+
+
+
+.order-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffffff;
+    width: fit-content;
+}
+
+    .order-status-badge i {
+        font-size: 10px;
+    }
+
+    .order-status-badge.status-paid {
+        background: linear-gradient(135deg, #1fbf83, #17a673);
+    }
+
+    .order-status-badge.status-pending {
+        background: linear-gradient(135deg, #ffcc4d, #f4b400);
+        color: #5a4300;
+    }
+
+    .order-status-badge.status-cancelled {
+        background: linear-gradient(135deg, #a5adc0, #8a93a6);
+    }
+
+    .order-status-badge.status-failed {
+        background: linear-gradient(135deg, #f16565, #e14343);
+    }
+
+
+
+
+.order-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.order-btn {
+    border-radius: 12px;
+    padding: 8px 16px;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.order-btn-details {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #ffffff;
+}
+
+    .order-btn-details:hover {
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 114, 255, .25);
+    }
+
+.order-btn-cancel {
+    background: #ffffff;
+    color: #e14343;
+    border: 1.5px solid #f3c6c6;
+}
+
+    .order-btn-cancel:hover {
+        background: #fff0f0;
+        color: #e14343;
+    }
+
+
+
+
+.details-page {
+    min-height: calc(100vh - 90px);
+    padding: 35px 4% 60px;
+    background: #f4f7ff;
+}
+
+.details-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 30px rgba(25, 55, 100, .08);
+    border: 1px solid rgba(20, 80, 180, .05);
+    margin-bottom: 24px;
+}
+
+.details-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 30px;
+}
+
+    .details-topbar h1 {
+        margin: 0;
+        color: #17233f;
+        font-size: 26px;
+        font-weight: 700;
+    }
+
+.details-section-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: #9aa3b8;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.details-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.details-info-item .order-field-label {
+    margin-bottom: 4px;
+}
+
+.details-items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .details-items-table th {
+        text-align: left;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        color: #9aa3b8;
+        font-weight: 700;
+        padding: 10px 8px;
+        border-bottom: 2px solid #eef1f8;
+    }
+
+    .details-items-table td {
+        padding: 14px 8px;
+        border-bottom: 1px solid #eef1f8;
+        color: #17233f;
+        font-weight: 500;
+    }
+
+    .details-items-table tfoot td {
+        border-bottom: none;
+        padding-top: 18px;
+        font-weight: 700;
+    }
+
+.details-total-value {
+    color: #087cff;
+    font-size: 18px;
+}
+
+.details-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #087cff;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+    .details-back-link:hover {
+        color: #0072ff;
+        text-decoration: underline;
+    }
+
+@media (max-width: 900px) {
+    .order-card {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 14px;
+    }
+
+    .order-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}

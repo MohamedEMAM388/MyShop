@@ -1,35 +1,36 @@
 # MyShop - E-Commerce MVC Application
 
-MyShop is an e-commerce web application built using ASP.NET Core MVC. The application provides product and category management for administrators and a shopping cart experience for customers.
+MyShop is a full-featured e-commerce web application built with ASP.NET Core MVC. It provides a complete online shopping experience for customers — browsing products, managing a cart, checking out with real payments, and tracking orders — alongside a full admin panel for managing products, categories, and users.
 
 ## Features
 
 ### Authentication & Authorization
 
-- User registration and login
-- Role-based authorization
-- Admin and Customer roles
-- Role-based redirection
+- User registration and login with ASP.NET Core Identity
+- Role-based authorization (Admin and Customer roles)
+- Role-based redirection after login
+- Welcome email sent automatically on registration
+- Account locking/unlocking and role promotion, managed by admins
 
-### Product Management
+### Product Management (Admin)
 
-- Create products
-- Update products
-- Delete products
-- Display products
-- Upload product images
-- Validate uploaded images
-- Generate unique image names using GUID
-- Delete old images when updating products
-- Delete uploaded images if the database operation fails
+- Create, update, delete, and display products
+- Upload product images with validation
+- Generate unique image names using GUID to prevent conflicts
+- Automatically delete old images when a product is updated
+- Roll back (delete) uploaded images if the database operation fails
 
-### Category Management
+### Category Management (Admin)
 
-- Create categories
-- Update categories
-- Delete categories
-- Display categories
-- Cache categories using MemoryCache
+- Create, update, delete, and display categories
+- Cache categories using `MemoryCache` for faster page loads
+
+### User Management (Admin)
+
+- List and paginate registered users
+- Promote a customer to Admin / demote an Admin to Customer
+- Lock and unlock user accounts
+- Delete user accounts
 
 ### Shopping Cart
 
@@ -37,8 +38,26 @@ MyShop is an e-commerce web application built using ASP.NET Core MVC. The applic
 - Remove products from the cart
 - Increase and decrease product quantity
 - Clear the cart
-- Display cart item count
-- Store cart data using Session
+- Live cart item count in the navigation bar
+- Cart data stored using Session
+
+### Checkout & Payments
+
+- Secure checkout flow powered by **Stripe Checkout**
+- Pending order created before payment, then confirmed once Stripe reports success
+- Automatic cart clearing after a successful payment
+- Graceful handling of cancelled or failed payment attempts
+
+### Order Management (Customer)
+
+- View a list of all personal orders with status (Pending, Paid, Cancelled, Failed)
+- View full order details, including items, quantities, and delivery information
+- Cancel a pending order, with a styled confirmation dialog (SweetAlert2) before the action is submitted
+
+### Notifications
+
+- Transactional emails (e.g. welcome email) sent via SMTP using a dedicated email service
+- HTML email templates
 
 ## Technologies Used
 
@@ -47,10 +66,11 @@ MyShop is an e-commerce web application built using ASP.NET Core MVC. The applic
 - Entity Framework Core
 - SQL Server
 - ASP.NET Core Identity
+- Stripe.NET (payment processing)
 - LINQ
 - Bootstrap
-- JavaScript
-- jQuery
+- JavaScript / jQuery
+- SweetAlert2 (custom confirmation dialogs)
 - DataTables
 - Session
 - MemoryCache
@@ -63,23 +83,15 @@ MyShop is an e-commerce web application built using ASP.NET Core MVC. The applic
 
 ## Architecture
 
-The project follows a layered architecture that separates the application into different layers:
+The project follows a layered architecture that separates the application into distinct layers:
 
-- Presentation Layer
-- Business Logic Layer
-- Data Access Layer
-- Entities
+- **Presentation Layer** (`myshop.Web`) — MVC controllers, views, and client-side assets
+- **Business Logic Layer** (`myShop.BLL`) — services, DTOs, and application logic (orders, payments, cart, email, etc.)
+- **Data Access Layer** (`myShop.DAL`) — repositories, unit of work, and EF Core configuration
+- **Entities** (`myshop.Entities`) — domain models shared across layers
 
 This separation improves maintainability, scalability, and testability.
 
 ## File Management
 
 Product images are stored in:
-
-`wwwroot/uploads/Products`
-
-The application supports image uploading and automatically generates unique file names to prevent conflicts.
-
-## Database
-
-The application uses SQL Server with Entity Framework Core and follows the Code First approach.

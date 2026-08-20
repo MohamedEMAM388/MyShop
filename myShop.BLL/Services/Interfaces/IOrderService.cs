@@ -1,5 +1,6 @@
 ﻿using myshop.Entities.Models;
 using myShop.BLL.DTOS;
+using myShop.BLL.QueryParams;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -26,6 +27,11 @@ namespace myShop.BLL.Services.Interfaces
         Task<List<Order>> GetOrdersByUserAsync(string userId);
 
         // returns null if the order doesn't exist OR doesn't belong to userId
+        Task<Order?> GetOrderDetailsAsync(Guid orderId);
+
         Task<Order?> GetOrderDetailsAsync(Guid orderId, string userId);
+
+        Task<PaginatedList<OrderDTO>> GetAllOrdersAsync(
+            OrderQueryParams queryParameter);
     }
 }

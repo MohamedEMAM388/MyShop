@@ -1,8 +1,11 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Identity;
 using myshop.Entities.Models;
 using myShop.BLL.DTOS;
+using myShop.BLL.QueryParams;
 using myShop.BLL.Services.EmailService;
 using myShop.BLL.Services.Interfaces;
+using myShop.BLL.Specifications;
 using myShop.DAL.Models;
 using myShop.DAL.Repositories.Interfaces;
 using System;
@@ -19,15 +22,17 @@ namespace myShop.BLL.Services.Classes
         private readonly IEmailService _emailService;
         private readonly IUnitOfWork _unitOfWork;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly IMapper _mapper;
 
         public OrderService(ICartService cartService , 
                     IEmailService emailService, IUnitOfWork unitOfWork ,
-                    UserManager<ApplicationUser> userManager) 
+                    UserManager<ApplicationUser> userManager , IMapper mapper) 
         {
             _cartService = cartService;
             _emailService = emailService;
             _unitOfWork = unitOfWork;
             _userManager = userManager;
+            _mapper = mapper;
         }
   
         public async Task<Order> CreatePendingOrderAsync(
@@ -202,6 +207,43 @@ namespace myShop.BLL.Services.Classes
                 email,
                 "Order Confirmation - myShop",
                 body);
+        }
+
+
+
+        public async Task<PaginatedList<OrderDTO>> GetAllOrdersAsync(
+            OrderQueryParams queryParameter)
+        {
+            // 1. Create specification
+            var spec = new OrderSpecification(queryParameter);
+
+            // 2. Get paginated orders
+            var repo = _unitOfWork
+                .GetGenericRepository<Order, Guid>();
+
+            var orders = await repo
+                .GetAllWithSpecification(spec);
+
+            // 3. Get total orders count
+            var totalCount = await repo.CountAsync();
+
+            // 4. Map Order -> OrderDTO
+            var orderDtos = _mapper
+                .Map<List<OrderDTO>>(orders);
+
+            // 5. Return paginated result
+            return new PaginatedList<OrderDTO>(
+                orderDtos,
+                totalCount,
+                queryParameter.PageIndex,
+                queryParameter.PageSize);
+        }
+
+        public async Task<Order?> GetOrderDetailsAsync(Guid orderId)
+        {
+            return await _unitOfWork
+                .OrderRepository
+                .GetOrderWithDetailsAsync(orderId);
         }
     }
 }
